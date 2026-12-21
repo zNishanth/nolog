@@ -1,0 +1,20 @@
+fault: cpu_hog
+blame: self
+severity_base: P2
+patterns:
+  - regex: "cpu usage.*(?:9[0-9]|100)%"
+    weight: 2.0
+  - regex: "event loop blocked"
+    weight: 1.8
+  - regex: "high cpu load"
+    weight: 1.8
+  - regex: "cpu throttling"
+    weight: 1.6
+checks:
+  - Profile CPU hotspots
+  - Check for infinite loops or heavy regexes
+fix:
+  - Scale horizontally or throttle heavy background jobs
+  - Patch CPU-intensive code path
+rollback: Roll back recent release causing CPU spike
+recovery_check: CPU utilization drops below 70%

@@ -1,0 +1,20 @@
+fault: net_partition
+blame: self
+severity_base: P1
+patterns:
+  - regex: "network is unreachable"
+    weight: 2.2
+  - regex: "connection timed out"
+    weight: 1.8
+  - regex: "packet loss"
+    weight: 1.8
+  - regex: "no route to host"
+    weight: 2.0
+checks:
+  - Test network connectivity between services
+  - Check firewall rules and routing tables
+fix:
+  - Restore network route or security group rule
+  - Restart network interface if needed
+rollback: Revert recent firewall or VPC changes
+recovery_check: Ping and TCP handshake succeed between services

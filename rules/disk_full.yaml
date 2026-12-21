@@ -1,0 +1,20 @@
+fault: disk_full
+blame: self
+severity_base: P1
+patterns:
+  - regex: "no space left on device"
+    weight: 2.4
+  - regex: "disk quota exceeded"
+    weight: 2.0
+  - regex: "enospc"
+    weight: 2.0
+  - regex: "disk usage.*(?:9[5-9]|100)%"
+    weight: 1.8
+checks:
+  - Check disk usage across mounted volumes
+  - Identify large log or temporary files
+fix:
+  - Clear old logs and temporary files
+  - Expand volume or rotate log files
+rollback: Restore archived files if needed
+recovery_check: Free disk space is above 20%

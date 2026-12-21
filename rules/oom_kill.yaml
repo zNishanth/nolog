@@ -1,0 +1,20 @@
+fault: oom_kill
+blame: self
+severity_base: P1
+patterns:
+  - regex: "out of memory"
+    weight: 2.2
+  - regex: "oom-killer|killed process"
+    weight: 2.4
+  - regex: "memory limit exceeded"
+    weight: 2.0
+  - regex: "cannot allocate memory"
+    weight: 2.0
+checks:
+  - Check process RSS and memory limits
+  - Inspect heap dump or allocation profile
+fix:
+  - Increase memory limit or reduce batch size
+  - Restart the affected service
+rollback: Revert recent memory-intensive feature deploy
+recovery_check: Memory usage stabilizes below 80% of limit

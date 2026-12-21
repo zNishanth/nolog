@@ -1,0 +1,20 @@
+fault: cache_down
+blame: target
+severity_base: P2
+patterns:
+  - regex: "redis connection refused"
+    weight: 2.2
+  - regex: "cache (?:is )?(?:down|unreachable|unavailable)"
+    weight: 2.0
+  - regex: "could not connect to cache"
+    weight: 2.0
+  - regex: "cache client.*disconnected"
+    weight: 1.8
+checks:
+  - Check cache process status
+  - Verify cache port connectivity
+fix:
+  - Restart the cache service
+  - Check cache memory limits and eviction policy
+rollback: Bypass cache temporarily if safe
+recovery_check: Cache ping returns PONG and hit rate recovers

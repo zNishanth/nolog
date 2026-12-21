@@ -1,0 +1,20 @@
+fault: db_down
+blame: target
+severity_base: P1
+patterns:
+  - regex: "connection refused.*(?:db|postgres|sqlite|database)"
+    weight: 2.0
+  - regex: "(?:db|database) (?:is )?(?:down|unreachable|offline)"
+    weight: 2.0
+  - regex: "could not connect to (?:server|database)"
+    weight: 1.8
+  - regex: "fatal: database system is shutting down"
+    weight: 2.2
+checks:
+  - Check database process status
+  - Verify database port is listening
+fix:
+  - Restart the database service
+  - Check database logs for crash reason
+rollback: Revert recent database configuration changes
+recovery_check: Confirm health check endpoint returns 200 and connections succeed

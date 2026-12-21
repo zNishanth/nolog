@@ -1,0 +1,20 @@
+fault: slow_query
+blame: target
+severity_base: P3
+patterns:
+  - regex: "slow query.*\\d+\\s*ms"
+    weight: 1.8
+  - regex: "query execution exceeded.*threshold"
+    weight: 1.8
+  - regex: "statement timeout.*canceling statement"
+    weight: 2.0
+  - regex: "lock wait timeout exceeded"
+    weight: 1.7
+checks:
+  - Run EXPLAIN on the slow query
+  - Check for missing indexes or table locks
+fix:
+  - Add missing index or optimize query
+  - Kill blocking query if lock contention persists
+rollback: Drop newly added index if write latency degrades
+recovery_check: P95 query latency returns below 100ms

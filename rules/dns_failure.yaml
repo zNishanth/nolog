@@ -1,0 +1,20 @@
+fault: dns_failure
+blame: self
+severity_base: P2
+patterns:
+  - regex: "could not resolve host"
+    weight: 2.2
+  - regex: "nxdomain"
+    weight: 2.2
+  - regex: "dns lookup failed"
+    weight: 2.0
+  - regex: "name or service not known"
+    weight: 2.0
+checks:
+  - Test DNS resolution with nslookup or dig
+  - Check /etc/resolv.conf and DNS server health
+fix:
+  - Fix DNS record or restart local DNS resolver
+  - Verify upstream DNS server reachability
+rollback: Restore previous DNS configuration
+recovery_check: Hostnames resolve within 20ms

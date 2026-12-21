@@ -1,0 +1,20 @@
+fault: bad_config
+blame: self
+severity_base: P2
+patterns:
+  - regex: "invalid configuration"
+    weight: 2.2
+  - regex: "missing required env"
+    weight: 2.2
+  - regex: "failed to parse config"
+    weight: 2.0
+  - regex: "unknown config key"
+    weight: 1.8
+checks:
+  - Validate YAML or environment configuration
+  - Diff recent config changes
+fix:
+  - Correct the invalid configuration key or value
+  - Reload or restart the service
+rollback: Revert to last known good configuration
+recovery_check: Service starts cleanly without config errors

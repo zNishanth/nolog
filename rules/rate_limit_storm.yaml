@@ -1,0 +1,20 @@
+fault: rate_limit_storm
+blame: self
+severity_base: P2
+patterns:
+  - regex: "rate limit exceeded"
+    weight: 2.2
+  - regex: "too many requests.*429"
+    weight: 2.2
+  - regex: "throttling requests"
+    weight: 1.8
+  - regex: "request burst.*dropped"
+    weight: 2.0
+checks:
+  - Identify top client IPs or API keys
+  - Check for retry storms from upstream callers
+fix:
+  - Enable stricter per-client rate limiting
+  - Add exponential backoff to retrying clients
+rollback: Temporarily raise rate limit quota for critical callers
+recovery_check: HTTP 429 rate drops below 1% of traffic

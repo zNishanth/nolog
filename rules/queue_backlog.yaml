@@ -1,0 +1,20 @@
+fault: queue_backlog
+blame: self
+severity_base: P2
+patterns:
+  - regex: "queue depth.*exceeded"
+    weight: 2.0
+  - regex: "queue backlog growing"
+    weight: 2.0
+  - regex: "consumer lag.*high"
+    weight: 1.9
+  - regex: "message queue full"
+    weight: 2.2
+checks:
+  - Check worker count and consumer lag
+  - Inspect dead-letter queue for poison messages
+fix:
+  - Scale up worker processes
+  - Drain or quarantine poison messages
+rollback: Pause non-critical producers
+recovery_check: Queue depth trends down to normal baseline

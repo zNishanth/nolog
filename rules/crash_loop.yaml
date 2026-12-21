@@ -1,0 +1,20 @@
+fault: crash_loop
+blame: self
+severity_base: P1
+patterns:
+  - regex: "crashloopbackoff"
+    weight: 2.4
+  - regex: "process exited with code [1-9]"
+    weight: 2.0
+  - regex: "restarting service.*attempt"
+    weight: 1.8
+  - regex: "unhandled exception.*terminating"
+    weight: 2.0
+checks:
+  - Inspect startup logs before exit
+  - Check recent deploy or dependency availability
+fix:
+  - Fix startup crash or roll back recent deploy
+  - Verify required environment variables
+rollback: Roll back to previous stable image or commit
+recovery_check: Service remains running for 5 minutes with 0 restarts

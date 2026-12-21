@@ -1,0 +1,20 @@
+fault: cert_expired
+blame: self
+severity_base: P1
+patterns:
+  - regex: "certificate has expired"
+    weight: 2.4
+  - regex: "tls handshake failed.*expired"
+    weight: 2.2
+  - regex: "x509: certificate"
+    weight: 1.9
+  - regex: "ssl certificate problem"
+    weight: 1.8
+checks:
+  - Check certificate expiration date
+  - Verify certificate chain and CA trust
+fix:
+  - Renew and deploy the TLS certificate
+  - Reload the TLS-terminating service
+rollback: Restore previous valid certificate if renewal failed
+recovery_check: TLS handshake succeeds with valid expiry date

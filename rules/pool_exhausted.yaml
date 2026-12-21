@@ -1,0 +1,20 @@
+fault: pool_exhausted
+blame: target
+severity_base: P2
+patterns:
+  - regex: "connection pool exhausted"
+    weight: 2.2
+  - regex: "no available connections in pool"
+    weight: 2.0
+  - regex: "timeout waiting for idle connection"
+    weight: 1.8
+  - regex: "max_connections limit reached"
+    weight: 2.0
+checks:
+  - Inspect active database connection count
+  - Check for long-running transactions holding connections
+fix:
+  - Increase pool size or terminate idle-in-transaction sessions
+  - Verify connection leak in application code
+rollback: Restore previous pool configuration
+recovery_check: Active connections drop below 70% of pool limit
