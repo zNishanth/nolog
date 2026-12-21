@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>nolog — On-Call Log Triage</title>
+    <meta name="theme-color" content="#e8ecec" />
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">nolog</span>
+        <span class="brand-sub">deterministic log triage</span>
+      </div>
+      <div class="status-pill" id="healthPill">local</div>
+    </header>
+
+    <main class="container">
+      <section class="panel input-panel">
+        <div class="panel-head">
+          <h2>Log Window</h2>
+          <div class="actions">
+            <label class="btn btn-ghost" for="fileInput">Upload .log</label>
+            <input type="file" id="fileInput" accept=".log,.txt,.json" hidden />
+            <button type="button" class="btn btn-primary" id="analyzeBtn">Analyze Logs</button>
+          </div>
+        </div>
+        <textarea id="logInput" rows="10" placeholder="Paste server logs here (ISO, JSON, or syslog)..."></textarea>
+      </section>
+
+      <section class="grid-two">
+        <div class="panel receipt-panel" id="resultPanel">
+          <div class="panel-head">
+            <h2>Triage Receipt</h2>
+            <button type="button" class="btn btn-ghost" id="exportBtn" disabled>Export Markdown</button>
+          </div>
+          <div id="resultEmpty" class="muted">Submit logs to view root cause, chain, and fix steps.</div>
+          <div id="resultBody" hidden>
+            <div class="kv-grid">
+              <div class="kv"><span class="k">ROOT</span><span class="v mono" id="resRoot"></span></div>
+              <div class="kv"><span class="k">FAULT</span><span class="v mono" id="resFault"></span></div>
+              <div class="kv"><span class="k">SEVERITY</span><span class="v mono" id="resSeverity"></span></div>
+              <div class="kv"><span class="k">CONFIDENCE</span><span class="v mono" id="resConf"></span></div>
+            </div>
+            <div class="block">
+              <div class="k">CAUSAL CHAIN</div>
+              <div class="chain mono" id="resChain"></div>
+            </div>
+            <div class="block">
+              <div class="k">SUMMARY</div>
+              <p id="resSummary"></p>
+            </div>
+            <div class="block">
+              <div class="k">SUGGESTED FIX</div>
+              <ol id="resFix"></ol>
+            </div>
+            <div class="block" id="warningsBlock" hidden>
+              <div class="k">EARLY WARNINGS</div>
+              <ul id="resWarnings"></ul>
+            </div>
+            <div class="block" id="similarBlock" hidden>
+              <div class="k">SIMILAR PAST INCIDENTS</div>
+              <ul id="resSimilar"></ul>
+            </div>
+            <div class="block feedback-box">
+              <div class="k">FEEDBACK</div>
+              <div class="feedback-row">
+                <input type="text" id="fbRoot" placeholder="Correct root" />
+                <input type="text" id="fbFault" placeholder="Correct fault" />
+                <button type="button" class="btn btn-ghost" id="fbBtn">Save Feedback</button>
+              </div>
+              <div id="fbStatus" class="muted"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel lines-panel">
+          <div class="panel-head">
+            <h2>Evidence Lines</h2>
+          </div>
+          <div id="linesList" class="lines-list muted">No lines loaded.</div>
+        </div>
+      </section>
+
+      <section class="panel history-panel">
+        <div class="panel-head">
+          <h2>Recent Incidents</h2>
+          <button type="button" class="btn btn-ghost" id="refreshHistoryBtn">Refresh</button>
+        </div>
+        <div id="historyList" class="history-list muted">No incidents recorded yet.</div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
