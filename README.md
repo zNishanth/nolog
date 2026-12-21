@@ -61,7 +61,7 @@ python -m tools.generate --out samples\generated --seed 42
 python -m tools.evaluate --manifest samples\generated\manifest.json
 ```
 
-## Roadmap
+## Features
 
 - [x] Log redaction, mixed-format parser, and repeat grouping
 - [x] 14 YAML fault rules with dependency-graph blame resolution
