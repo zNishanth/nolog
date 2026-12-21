@@ -1,0 +1,5 @@
+2026-12-21T10:15:00Z db INFO accepting connections
+2026-12-21T10:15:02Z api ERROR connection pool exhausted for database
+{"ts":"2026-12-21T10:15:03Z","service":"api","level":"ERROR","msg":"timeout waiting for idle connection from db"}
+Dec 21 10:15:04 gateway[812]: ERROR: upstream api returned 502
+2026-12-21T10:15:05Z gateway ERROR request failed for user alice@example.com from 10.0.0.5
