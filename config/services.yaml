@@ -1,0 +1,20 @@
+services:
+  gateway:
+    depends_on:
+      - api
+      - auth
+  api:
+    depends_on:
+      - db
+      - cache
+  auth:
+    depends_on:
+      - db
+  worker:
+    depends_on:
+      - db
+      - cache
+  db:
+    depends_on: []
+  cache:
+    depends_on: []

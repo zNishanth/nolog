@@ -1,0 +1,31 @@
+scoring:
+  min_score_threshold: 1.5
+  min_margin_threshold: 0.4
+  repeat_cap: 3
+  early_bonus_max: 1.2
+  downstream_bonus: 0.5
+  double_fault_min_score: 2.0
+
+confidence:
+  score_weight: 0.4
+  margin_weight: 0.6
+  max_score_norm: 6.0
+
+severity:
+  p1_services: 3
+  p1_error_rate: 0.4
+  p2_services: 2
+  p2_error_rate: 0.2
+  p3_error_rate: 0.05
+
+decisions:
+  abnormal_error_rate: 0.15
+
+api:
+  host: 127.0.0.1
+  port: 8000
+  max_request_bytes: 1048576
+
+storage:
+  db_path: nolog.db
+  baseline_path: baseline.json
